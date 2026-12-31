@@ -23,17 +23,12 @@ git branch --set-upstream-to=origin/master master
 git config branch.master.pushRemote github
 ```
 
-## Install
-```bash
-makepkg -si
-```
+## Commands
 
-## Update
-```bash
-git pull
-git push
-makepkg -si
-```
+- **`git pull`** — pulls the latest `brave-origin-bin` release from AUR (`origin`) and merges it with this repo's patch.
+- **`git push`** — backs up the current branch to GitHub (`github`).
+- **`makepkg -si`** — builds the package, installs missing dependencies (`-s`), and installs `brave-origin-patched-bin` (`-i`).
+- **`./clean`** — deletes cached `*.zip`, `*.pkg.tar.*`, `src/`, and `pkg/` files in this folder.
 
 ## Flags config
 Put one flag per line in `~/.config/brave-origin-flags.conf`.
