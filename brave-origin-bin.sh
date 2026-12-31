@@ -21,5 +21,6 @@ do
 done
 
 export CHROME_VERSION_EXTRA='stable'
+export CHROME_WRAPPER="/usr/bin/brave-origin"
 
 exec /opt/brave-origin-bin/brave-origin "${FLAG_LIST[@]}" "${@}"

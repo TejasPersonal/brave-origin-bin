@@ -20,7 +20,7 @@ source_x86_64=("${pkgname}-${pkgver}-x86_64.zip::https://github.com/brave/brave-
 source_aarch64=("${pkgname}-${pkgver}-aarch64.zip::https://github.com/brave/brave-browser/releases/download/v${pkgver}/brave-origin-${pkgver}-linux-arm64.zip")
 
 noextract=("${pkgname}-${pkgver}-x86_64.zip" "${pkgname}-${pkgver}-aarch64.zip")
-sha256sums=('5ff70ee473f35c2fc7642c422c8abe20aaac0d7cc30a3292744eb9fbeafba1bd'
+sha256sums=('SKIP'
             'c70bc71c696b6764247070375ae111bd76c8bad9c7bda4d46e03975b95571a8a')
 sha256sums_x86_64=('32ceec792f30572b810dd1d7976fa3039e01117ec94e25af6a665c211812177f')
 sha256sums_aarch64=('6bf9123fa6b429cef6dd0b69594961c9a9e607ee23cc2372ece61305ee01e533')
@@ -34,6 +34,8 @@ prepare() {
 package() {
 	install -dm0755 "$pkgdir/opt"
 	cp -a brave "$pkgdir/opt/$pkgname"
+	sed -i 's|export CHROME_WRAPPER="`readlink -f "\$0"`"|export CHROME_WRAPPER="${CHROME_WRAPPER:-$(readlink -f "$0")}"|' \
+		"$pkgdir/opt/$pkgname/brave-origin"
 	chmod 4755 "$pkgdir/opt/$pkgname/chrome-sandbox"
 	install -Dm0755 "$pkgname.sh" "$pkgdir/usr/bin/${pkgname%-bin}"
 	install -Dm0644 -t "$pkgdir/usr/share/applications/" "${pkgname%-bin}.desktop"
