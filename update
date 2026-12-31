@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+cd "$(dirname "$(readlink -f "$0")")" || exit 1
+before=$(git rev-parse HEAD)
+git pull || exit 1
+after=$(git rev-parse HEAD)
+
+if [[ "$before" != "$after" ]]; then
+    makepkg -si
+fi
