@@ -28,14 +28,11 @@ git config branch.master.pushRemote github
 makepkg -si
 ```
 
-## Update (pull from AUR → back up to GitHub → rebuild & install)
+## Update
 ```bash
-git pull && git push && makepkg -si
-```
-
-## Clean makepkg cache
-```bash
-rm -rf -- *.zip *.pkg.tar.* src/ pkg/
+git pull
+git push
+makepkg -si
 ```
 
 ## Flags config
