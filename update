@@ -6,5 +6,6 @@ git pull || exit 1
 after=$(git rev-parse HEAD)
 
 if [[ "$before" != "$after" ]]; then
+    git push || exit 1
     makepkg -si
 fi
