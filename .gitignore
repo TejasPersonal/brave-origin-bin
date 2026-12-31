@@ -2,3 +2,6 @@
 *.pkg.tar.*
 src/
 pkg/
+clean
+install
+update
