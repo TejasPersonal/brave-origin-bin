@@ -8,6 +8,7 @@ Local copy of the AUR `brave-origin-bin` package with a fix so installed PWA `.d
    - preserves an existing `CHROME_WRAPPER` instead of overwriting it, and
    - resolves `HERE` from `$0` instead of `$CHROME_WRAPPER` (otherwise it tries to execute `/usr/bin/brave`).
    - sets `brave-origin-bin.sh`'s `sha256sums` entry to `'SKIP'`.
+3. **Renamed package to `brave-origin-patched-bin`** (with `provides`/`conflicts` for `brave-origin-bin` and `brave-origin`) while keeping `/usr/bin/brave-origin` and `/opt/brave-origin-bin` unchanged, so `IgnorePkg` is not needed.
 
 ## First-time setup after cloning
 ```bash
@@ -20,11 +21,6 @@ git remote add origin https://aur.archlinux.org/brave-origin-bin.git
 git fetch origin
 git branch --set-upstream-to=origin/master master
 git config branch.master.pushRemote github
-```
-
-*(Optional, if on CachyOS)* Prevent `pacman -Syu` / `paru` from overwriting this build with CachyOS's unpatched package by adding to `/etc/pacman.conf` under `[options]`:
-```ini
-IgnorePkg = brave-origin-bin
 ```
 
 ## Install
