@@ -34,7 +34,8 @@ prepare() {
 package() {
 	install -dm0755 "$pkgdir/opt"
 	cp -a brave "$pkgdir/opt/$pkgname"
-	sed -i 's|export CHROME_WRAPPER="`readlink -f "\$0"`"|export CHROME_WRAPPER="${CHROME_WRAPPER:-$(readlink -f "$0")}"|' \
+	sed -i -e 's|export CHROME_WRAPPER="`readlink -f "\$0"`"|export CHROME_WRAPPER="${CHROME_WRAPPER:-$(readlink -f "$0")}"|' \
+		-e 's|HERE="`dirname "\$CHROME_WRAPPER"`"|HERE="$(dirname "$(readlink -f "$0")")"|' \
 		"$pkgdir/opt/$pkgname/brave-origin"
 	chmod 4755 "$pkgdir/opt/$pkgname/chrome-sandbox"
 	install -Dm0755 "$pkgname.sh" "$pkgdir/usr/bin/${pkgname%-bin}"
